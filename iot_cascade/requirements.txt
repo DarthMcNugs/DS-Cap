@@ -7,3 +7,8 @@ torch
 lightgbm
 xgboost
 psutil
+shap
+requests
+streamlit
+matplotlib
+pyarrow

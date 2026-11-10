@@ -7,7 +7,7 @@ streamlit run iot_cascade/analyst_chat_app.py
 from pathlib import Path
 
 import sys
-sys.path.insert(0, r"C:\Users\Owner\git\Capstone\DS-Cap")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import json
 

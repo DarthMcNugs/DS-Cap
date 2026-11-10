@@ -22,7 +22,7 @@ class CascadeConfig:
             original 47 features PLUS ~53 new v3 pipeline candidates (TLS
             ClientHello fingerprint, ARP semantics, TCP flag combinations,
             watched/named-port hit counts, HTTP structure, SQLi/XSS/cmdi
-            keyword counts, malformed-packet tracking). 76 features
+            keyword counts, malformed-packet tracking). 81 features
             survived: 35 from the original set, 41 new. Deliberately
             EXCLUDED from the candidate pool before reduction even ran:
             raw TLS handshake/record-type presence counts (weak signal --
@@ -262,7 +262,7 @@ class CascadeConfig:
     if_contamination: float = 0.05
     stage1_percentile: float = 65.0
     ks_alpha: float = 0.01
-    ks_d_threshold: float = 0.35
+    ks_d_threshold: float = 0.45
     zds_threshold: float = 2.0
     min_class_confidence: float = 0.6
 

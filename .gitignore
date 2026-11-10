@@ -1,0 +1,17 @@
+_archive/
+__pycache__/
+.Rhistory
+*.pkl
+*.log
+*.parquet
+*.csv
+!demo/*
+temp_extract*/
+windowed_features/
+Model/
+lib/
+csv/
+results/
+scripts/*.csv
+scripts/*.parquet
+data/

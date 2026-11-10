@@ -24,7 +24,9 @@ Output: an interactive .html file (pyvis) -- open it in any browser.
 """
 
 import sys
-sys.path.insert(0, r"C:\Users\Owner\git\Capstone\DS-Cap")
+import pathlib
+_ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_ROOT))
 
 import numpy as np
 import pandas as pd
@@ -40,9 +42,9 @@ from iot_cascade.meta_features import compute_stage1_row_scores, STAGE1_META_COL
 # ---------------------------------------------------------------------------
 # Paths -- adjust if yours differ
 # ---------------------------------------------------------------------------
-DATA_PATH = r"C:\Users\Owner\git\Capstone\DS-Cap\csv\all_features_fused_v3.parquet"
-ATTACK_EDGES_PATH = r"C:\Users\Owner\git\Capstone\DS-Cap\csv\all_attacks_network_edges.parquet"
-BENIGN_EDGES_PATH = r"C:\Users\Owner\git\Capstone\DS-Cap\csv\all_benign_network_edges.parquet"
+DATA_PATH = str(_ROOT / "data" / "all_features_fused_v3.parquet")
+ATTACK_EDGES_PATH = str(_ROOT / "data" / "all_attacks_network_edges.parquet")
+BENIGN_EDGES_PATH = str(_ROOT / "data" / "all_benign_network_edges.parquet")
 OUTPUT_HTML = "network_topology.html"
 EPOCHS = 10
 TOP_K_EDGES_PER_NODE = 2  # default sparsity -- lowered from 5; adjustable live via a slider in the page
@@ -417,6 +419,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   const container = document.getElementById("network");
   const options = {{
+    nodes: {{ font: {{ color: "#ffffff", size: 16 }} }},
     physics: {{ barnesHut: {{ gravitationalConstant: -3000, springLength: 150 }} }},
     interaction: {{ hover: true }},
   }};
