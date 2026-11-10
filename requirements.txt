@@ -1,0 +1,9 @@
+polars
+pandas
+numpy
+scipy
+scikit-learn
+torch
+lightgbm
+xgboost
+psutil
